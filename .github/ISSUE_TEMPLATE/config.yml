@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Telegram Community
+    url: https://t.me/ReFacebookPlus
+    about: Ask questions, get help, or join community discussions (shared with Facebook Plus for now).
+  - name: Documentation & Builds
+    url: https://github.com/shajon-dev/Messenger-Plus#readme
+    about: Installation instructions, building from source, and sideloading guide.

@@ -1,0 +1,13 @@
+name: Feature Request
+description: Suggest an idea or new feature for Messenger Plus
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: feature_description
+    attributes:
+      label: Feature Description
+      description: Explain the feature you would like to see and how it should work.
+      placeholder: Describe your idea or feature request clearly...
+    validations:
+      required: true

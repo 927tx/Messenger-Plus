@@ -1,0 +1,64 @@
+name: Build Tweak (.deb)
+
+# Verify the tweak compiles on every pull request and push to main by running
+# the project's own build.py.
+#
+# CI ships no decrypted Messenger IPA (it cannot, for legal reasons), so build.py
+# is run with --no-ipa: it builds every packaging variant (rootless, rootfull and
+# roothide .deb, plus the TrollFools zip) and skips the cyan injection step. The
+# check therefore verifies that the packages compile cleanly; injection tooling
+# (cyan) is not needed here.
+
+on:
+  pull_request:
+    paths-ignore:
+      - "**.md"
+      - "LICENSE"
+      - ".gitignore"
+      - ".github/ISSUE_TEMPLATE/**"
+      - ".github/PULL_REQUEST_TEMPLATE.md"
+  push:
+    branches: [main]
+    paths-ignore:
+      - "**.md"
+      - "LICENSE"
+      - ".gitignore"
+  workflow_dispatch:
+
+# Cancel an in-progress run when new commits are pushed to the same PR/branch.
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build tweak (.deb)
+    # macOS so Theos uses Xcode's toolchain and iOS SDK directly - far more
+    # reliable than a Linux cross-compiler + downloaded SDK.
+    runs-on: macos-latest
+    env:
+      THEOS: ${{ github.workspace }}/theos
+    steps:
+      - name: Checkout (with submodules)
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Install Theos build dependencies
+        run: brew install ldid dpkg xz
+
+      - name: Set up Theos
+        run: git clone --quiet --recursive https://github.com/theos/theos.git "$THEOS"
+
+      - name: Build
+        run: python3 build.py --no-ipa
+
+      - name: Upload built packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: Messenger-Plus
+          path: |
+            packages/Messenger-Plus-v*.deb
+            packages/Messenger-Plus-v*.zip
+          if-no-files-found: error
+          retention-days: 30

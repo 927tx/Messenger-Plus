@@ -1,0 +1,60 @@
+name: Bug Report
+description: Create a report to help us improve Messenger Plus
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please fill out the details below as accurately as possible to help us identify and fix the issue.
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist
+      options:
+        - label: I confirmed there are no duplicate issues reported.
+          required: true
+        - label: I am using the latest version of Messenger Plus.
+          required: true
+
+  - type: input
+    id: install_type
+    attributes:
+      label: Installation Method
+      placeholder: "e.g., Feather, Ksign / Dopamine, TrollStore"
+    validations:
+      required: true
+
+  - type: input
+    id: device_name
+    attributes:
+      label: Device Name
+      placeholder: "e.g., iPhone 14 Pro"
+    validations:
+      required: true
+
+  - type: input
+    id: ios_version
+    attributes:
+      label: iOS Version
+      placeholder: "e.g., 17.2"
+    validations:
+      required: true
+
+  - type: input
+    id: app_version
+    attributes:
+      label: Messenger App Version
+      placeholder: "e.g., v450.0.0"
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Bug Description
+      description: A clear and concise description of what the bug is.
+      placeholder: Describe what happened...
+    validations:
+      required: true
