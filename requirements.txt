@@ -1,0 +1,4 @@
+pipx
+Pillow
+cairosvg
+python-dotenv
