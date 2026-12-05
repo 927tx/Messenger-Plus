@@ -65,6 +65,8 @@ static NSString *const kActionCacheSchedule = @"cacheSchedule";
 static NSString *const kActionTabBarStyle   = @"tabBarStyle";
 static NSString *const kActionWelcome    = @"welcome";
 static NSString *const kActionCheckUpdate = @"checkUpdate";
+static NSString *const kActionLogExport  = @"logExport";
+static NSString *const kActionLogClear   = @"logClear";
 
 /// Associated-object key for a switch's confirm-on-enable payload.
 static const void *kMSGPSwitchConfirmKey = &kMSGPSwitchConfirmKey;
@@ -478,6 +480,26 @@ static UIImage *MSGPSettingsIcon(NSString *name) {
     }];
 }
 
+// Write the recorded diagnostic log to a text file and hand it to the share
+// sheet, so a bug report can carry it.
+- (void)exportLogs {
+    if (MSGPLogLineCount() == 0) {
+        [MSGPToastManager.shared showMessage:MSGPL(@"toast.logEmpty") success:NO];
+        return;
+    }
+    NSURL *file = MSGPLogWriteExportFile();
+    if (!file) {
+        [MSGPToastManager.shared showMessage:MSGPL(@"toast.logEmpty") success:NO];
+        return;
+    }
+    UIActivityViewController *share =
+        [[UIActivityViewController alloc] initWithActivityItems:@[file] applicationActivities:nil];
+    share.popoverPresentationController.sourceView = self.view;
+    share.popoverPresentationController.sourceRect =
+        CGRectMake(CGRectGetMidX(self.view.bounds), CGRectGetMidY(self.view.bounds), 0, 0);
+    [self presentViewController:share animated:YES completion:nil];
+}
+
 - (void)msgpToggleSwitch:(UISwitch *)sender {
     NSString *key = objc_getAssociatedObject(sender, @selector(tag));
     if (!key) return;
@@ -694,6 +716,20 @@ static NSArray<NSDictionary *> *MSGPCategoryCatalog(void) {
                               @"arrow.counterclockwise", YES),
             ]),
         ]},
+        @{ kRowTitle : MSGPL(@"cat.logs.title"), kRowDesc : MSGPL(@"cat.logs.summary"),
+           kRowIcon : @"ladybug.fill", kRowCategory : @[
+            MSGPSection(nil, @[
+                MSGPInfoRow(MSGPL(@"logs.recordedlines"),
+                            [NSString stringWithFormat:@"%lu", (unsigned long)MSGPLogLineCount()],
+                            @"doc.text", nil),
+            ]),
+            MSGPSection(nil, @[
+                MSGPActionRow(kActionLogExport, MSGPL(@"row.logexport.title"),
+                              MSGPL(@"row.logexport.desc"), @"square.and.arrow.up", NO),
+                MSGPActionRow(kActionLogClear, MSGPL(@"row.logclear.title"),
+                              MSGPL(@"row.logclear.desc"), @"trash.fill", NO),
+            ]),
+        ]},
     ];
 }
 
@@ -781,6 +817,14 @@ static NSArray<NSDictionary *> *MSGPCategories(void) {
                                  completion:^{ [MSGPWelcomeController present]; }];
     } else if ([action isEqualToString:kActionCheckUpdate]) {
         [MSGPUpdateChecker checkManually];
+    } else if ([action isEqualToString:kActionLogExport]) {
+        [self exportLogs];
+    } else if ([action isEqualToString:kActionLogClear]) {
+        MSGPLogClear();
+        // Rebuild the page so the recorded-line count drops to 0 at once, rather
+        // than showing the pre-clear count until the user leaves and comes back.
+        [self reloadCurrentCategory];
+        [MSGPToastManager.shared showMessage:MSGPL(@"toast.logCleared") success:YES];
     }
 }
 

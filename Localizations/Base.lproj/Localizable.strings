@@ -14,6 +14,8 @@
 "cat.chrome.title" = "Navigation";
 "cat.general.summary" = "Language, links, cache and reset";
 "cat.general.title" = "General";
+"cat.logs.summary" = "Diagnostic log";
+"cat.logs.title" = "Logs";
 "cat.media.summary" = "HD uploads and view-once media";
 "cat.media.title" = "Media";
 "cat.privacy.summary" = "What Messenger reports about you";
@@ -36,6 +38,8 @@
 "info.iosVersion" = "iOS";
 "info.plusVersion" = "Messenger Plus";
 "info.telegram" = "Telegram";
+
+"logs.recordedlines" = "Recorded Lines";
 
 "nav.settings" = "Settings";
 
@@ -69,6 +73,10 @@
 "row.language.title" = "Language";
 "row.linksinsafari.desc" = "Open external links in Safari instead of the in-app browser";
 "row.linksinsafari.title" = "Open Links in Safari";
+"row.logclear.desc" = "Empty the recorded diagnostic log.";
+"row.logclear.title" = "Clear Logs";
+"row.logexport.desc" = "Share the diagnostic log as a text file.";
+"row.logexport.title" = "Export Logs";
 "row.loopstories.desc" = "Automatically loop videos inside Stories";
 "row.loopstories.title" = "Loop Stories";
 "row.metaplus.desc" = "Preview the paid features without subscribing";
@@ -101,6 +109,8 @@
 "story.markseen.title" = "Mark as Seen";
 
 "toast.cacheCleared" = "Freed %@";
+"toast.logCleared" = "Logs cleared.";
+"toast.logEmpty" = "No logs recorded yet.";
 "toast.markSeenFailed" = "Could not mark this story as seen";
 "toast.markedSeen" = "Marked as seen";
 "toast.mediaSaveFailed" = "Could not save this media";
