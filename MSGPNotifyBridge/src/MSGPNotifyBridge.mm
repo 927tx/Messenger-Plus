@@ -169,9 +169,14 @@ static void msgpWarmSharedContainer(void) {
 		quiet.sound = nil;
 		quiet.interruptionLevel = UNNotificationInterruptionLevelPassive;
 		contentHandler(quiet);
-		dispatch_after(dispatch_time(DISPATCH_TIME_NOW, 2 * NSEC_PER_SEC), dispatch_get_main_queue(), ^{
-			[center removeDeliveredNotificationsWithIdentifiers:@[ identifier ]];
-		});
+		// Delivery is asynchronous, so retry: the first attempt keeps the flash
+		// short, the later ones catch a slow delivery.
+		for (NSNumber *delay in @[ @0.1, @0.3, @1.0, @3.0 ]) {
+			dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(delay.doubleValue * NSEC_PER_SEC)),
+			               dispatch_get_main_queue(), ^{
+				[center removeDeliveredNotificationsWithIdentifiers:@[ identifier ]];
+			});
+		}
 	}];
 }
 
