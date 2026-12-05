@@ -16,6 +16,7 @@ extern void MSGPInitTabBarHooks(void);
 extern void MSGPInitMediaHooks(void);
 extern void MSGPInitScreenshotHooks(void);
 extern void MSGPInitLinkHooks(void);
+extern void MSGPInitNotificationHooks(void);
 
 /// Safe to call repeatedly: every group latches itself with MSGP_ONCE.
 static void MSGPInstallHooks(void) {
@@ -28,6 +29,7 @@ static void MSGPInstallHooks(void) {
     MSGPInitMediaHooks();
     MSGPInitScreenshotHooks();
     MSGPInitLinkHooks();
+    MSGPInitNotificationHooks();
 }
 
 /// Called for every image already loaded, then for each new one: a one-shot
