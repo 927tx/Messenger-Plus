@@ -31,7 +31,7 @@
     <tr><td nowrap rowspan="3">🖼️ <b>Media</b></td><td>Always upload photos in <b>HD</b></td></tr>
     <tr><td><b>Unlimited View Once</b>: reopen "view once" photos and videos as often as you like</td></tr>
     <tr><td>Long-press any photo or video to save it to Photos, however it was sent</td></tr>
-    <tr><td nowrap rowspan="2">🔒 <b>Privacy</b></td><td><b>No screenshot detection</b>: never report a screenshot in chats</td></tr>
+    <tr><td nowrap rowspan="2">🔒 <b>Privacy</b></td><td><b>No screenshot detection</b>: never report a screenshot, in normal and disappearing-message chats</td></tr>
     <tr><td>Show "view once" media in screenshots and screen recordings</td></tr>
     <tr><td nowrap rowspan="4">📖 <b>Stories</b></td><td><b>Watch anonymously</b>: view stories without sending a seen receipt</td></tr>
     <tr><td>Hide the reply bar in the story viewer</td></tr>
