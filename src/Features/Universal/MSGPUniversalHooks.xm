@@ -33,8 +33,10 @@
        forControlEvents:UIControlEventTouchUpInside];
 
         UIImageView *icon = [[UIImageView alloc]
-            initWithImage:[UIImage systemImageNamed:@"sparkles"]];
-        icon.tintColor = MSGPTintColor();
+            initWithImage:[[UIImage imageNamed:@"logo"
+                                     inBundle:NSBundle.msgp_resourceBundle
+                compatibleWithTraitCollection:nil]
+                imageWithRenderingMode:UIImageRenderingModeAlwaysOriginal]];
         icon.contentMode = UIViewContentModeScaleAspectFit;
         icon.translatesAutoresizingMaskIntoConstraints = NO;
         icon.userInteractionEnabled = NO;
