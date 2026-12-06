@@ -28,6 +28,7 @@ MessengerPlus_FILES = \
 	src/UI/Sheet/MSGPSheetPresenter.m \
 	src/UI/Sheet/MSGPSheetController.m \
 	src/UI/Sheet/MSGPDetentPresentationController.m \
+	src/Settings/MSGPSearchBar.m \
 	src/Settings/MSGPSettingsController.m \
 	src/Features/AppChrome/MSGPChromeHooks.xm \
 	src/Features/AppIcons/MSGPAppIconController.m \

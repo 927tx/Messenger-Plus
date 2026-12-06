@@ -15,6 +15,7 @@
 // .agents/features/settings-ui.md has the shipped catalog row-for-row.
 
 #import "MSGPSettingsController.h"
+#import "MSGPSearchBar.h"
 #import "MSGPAppIconController.h"
 #import "MSGPCacheCleaner.h"
 #import "MSGPLanguageController.h"
@@ -47,6 +48,7 @@ static NSString *const kRowDanger   = @"danger";
 static NSString *const kRowCategory = @"category"; // detail sections for a menu row
 static NSString *const kRowConfirm  = @"confirmOnEnable"; // {title,message,confirm} alert before a switch turns on
 static NSString *const kRowDisabled = @"disabled";   // shown muted, and not tappable
+static NSString *const kRowOwner    = @"owner";      // category a search result came from
 
 static NSString *const kTypeSwitch   = @"switch";
 static NSString *const kTypeAction   = @"action";
@@ -963,6 +965,7 @@ static NSArray<NSDictionary *> *MSGPCategories(void) {
 
 @implementation MSGPSettingsMenuController {
     NSArray<NSArray<NSDictionary *> *> *_sections;  // menu sections of rows
+    NSString *_query;                               // live search text, empty when idle
 }
 
 - (void)viewDidLoad {
@@ -979,7 +982,66 @@ static NSArray<NSDictionary *> *MSGPCategories(void) {
         initWithTarget:self action:@selector(edgeSwipeBack:)];
     edge.edges = UIRectEdgeLeft;
     [self.view addGestureRecognizer:edge];
+
+    __weak __typeof(self) weakSelf = self;
+    MSGPSearchBar *search = [MSGPSearchBar barInView:self.view
+                                         placeholder:MSGPL(@"search.placeholder")];
+    search.onChange = ^(NSString *query) { [weakSelf searchFor:query]; };
+    UIEdgeInsets insets = self.tableView.contentInset;
+    insets.bottom += MSGPSearchBar.reservedHeight;
+    self.tableView.contentInset = insets;
+    self.tableView.verticalScrollIndicatorInsets = insets;
+    self.tableView.keyboardDismissMode = UIScrollViewKeyboardDismissModeOnDrag;
+
     [self rebuild];
+}
+
+- (void)searchFor:(NSString *)query {
+    if ([query isEqualToString:_query ?: @""]) return;
+    _query = query;
+    [self rebuild];
+    [self.tableView reloadData];
+    if (self.tableView.numberOfSections) {
+        [self.tableView scrollRectToVisible:CGRectMake(0, 0, 1, 1) animated:NO];
+    }
+}
+
+/// Every row of every category whose title or description carries the query,
+/// each tagged with the page it came from so a tap can land there.
+- (void)rebuildSearchResults {
+    NSStringCompareOptions options = NSCaseInsensitiveSearch | NSDiacriticInsensitiveSearch;
+    NSMutableArray *results = [NSMutableArray array];
+
+    for (NSDictionary *category in MSGPCategories()) {
+        NSString *name = category[kRowTitle];
+        if ([name rangeOfString:_query options:options].location != NSNotFound) {
+            [results addObject:@{
+                kRowType : kTypeCategory,
+                kRowTitle : name,
+                kRowDesc : category[kRowDesc] ?: @"",
+                kRowIcon : category[kRowIcon] ?: @"gear",
+                kRowCategory : category[kRowCategory],
+            }];
+        }
+        for (NSDictionary *section in category[kRowCategory]) {
+            for (NSDictionary *row in section[kSecRows]) {
+                NSString *title = row[kRowTitle];
+                NSString *desc = row[kRowDesc];
+                BOOL hit = (title.length &&
+                            [title rangeOfString:_query options:options].location != NSNotFound) ||
+                           (desc.length &&
+                            [desc rangeOfString:_query options:options].location != NSNotFound);
+                if (!hit) continue;
+                NSMutableDictionary *result = [row mutableCopy];
+                result[kRowOwner] = category;
+                [results addObject:result];
+            }
+        }
+    }
+
+    _sections = results.count
+                    ? @[ results ]
+                    : @[ @[ MSGPInfoRow(MSGPL(@"search.empty"), nil, @"magnifyingglass", nil) ] ];
 }
 
 - (void)edgeSwipeBack:(UIScreenEdgePanGestureRecognizer *)gesture {
@@ -996,6 +1058,11 @@ static NSArray<NSDictionary *> *MSGPCategories(void) {
 }
 
 - (void)rebuild {
+    if (_query.length) {
+        [self rebuildSearchResults];
+        return;
+    }
+
     NSMutableArray *categoryRows = [NSMutableArray array];
     for (NSDictionary *category in MSGPCategories()) {
         [categoryRows addObject:@{
@@ -1058,6 +1125,15 @@ static NSArray<NSDictionary *> *MSGPCategories(void) {
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     [tableView deselectRowAtIndexPath:indexPath animated:YES];
     NSDictionary *row = _sections[indexPath.section][indexPath.row];
+
+    // A result that is not a switch is reached on its own page, where the rest
+    // of its section gives it context.
+    NSDictionary *owner = row[kRowOwner];
+    if (owner && ![row[kRowType] isEqualToString:kTypeSwitch]) {
+        [self.navigationController pushViewController:
+            [[MSGPSettingsDetailController alloc] initWithCategory:owner] animated:YES];
+        return;
+    }
 
     if ([row[kRowType] isEqualToString:kTypeCategory]) {
         [self.navigationController pushViewController:

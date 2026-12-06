@@ -113,6 +113,8 @@
 "row.watchstories.title" = "Watch Stories Anonymously";
 "row.welcome.title" = "Welcome Screen";
 
+"search.empty" = "No settings found";
+"search.placeholder" = "Search";
 
 "story.markseen.message" = "Send the read receipt for this story now?";
 "story.markseen.title" = "Mark as Seen";
