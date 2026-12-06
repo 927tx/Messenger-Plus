@@ -269,9 +269,8 @@ static void MSGPPlaceMenuPlusRow(UITableView *table) {
 
 - (void)layoutSubviews {
     %orig;
-    MSGPHideAlsoFromMeta(self);
-    MSGPHideNativeLinksSection(self);
-    MSGPPlaceMenuPlusRow(self);
+    MSGP_GUARD(@"universal", MSGPHideAlsoFromMeta(self); MSGPHideNativeLinksSection(self);
+               MSGPPlaceMenuPlusRow(self));
 }
 
 %end
