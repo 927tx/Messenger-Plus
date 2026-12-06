@@ -367,8 +367,8 @@ static UIImage *MSGPScaledIcon(UIImage *image, CGFloat side) {
                                           target:nil action:nil];
 
     // The repository sits opposite the back button on every page, so it is
-    // reachable from wherever the user happens to be. The artwork is 40pt
-    // square, which a bar item would show at its full size.
+    // reachable from wherever the user happens to be.
+    // The artwork is 40pt square, which a bar item would show at its full size.
     UIImage *mark = [MSGPScaledIcon(MSGPSettingsIcon(@"github"), 22)
         imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate];
     MSGPBarButtonItem *repository =
@@ -752,6 +752,8 @@ static NSArray<NSDictionary *> *MSGPCategoryCatalog(void) {
                               MSGPL(@"row.unlimitedviewonce.desc"), @"eye.circle"),
                 MSGPSwitchRow(MSGPKeySaveOnLongPress, MSGPL(@"row.savelongpress.title"),
                               MSGPL(@"row.savelongpress.desc"), @"square.and.arrow.down"),
+                MSGPSwitchRow(MSGPKeyDownloadHDMedia, MSGPL(@"row.downloadhd.title"),
+                              MSGPL(@"row.downloadhd.desc"), @"arrow.down.circle"),
             ]),
         ]},
         @{ kRowTitle : MSGPL(@"cat.privacy.title"), kRowDesc : MSGPL(@"cat.privacy.summary"),

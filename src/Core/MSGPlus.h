@@ -71,6 +71,7 @@ extern NSString *const MSGPKeyLastCacheSweep;     // When the last sweep ran, as
 extern NSString *const MSGPKeyUploadHDPhotos;      // Send photos at HD quality
 extern NSString *const MSGPKeyUnlimitedViewOnce;  // Never report a view-once message as opened
 extern NSString *const MSGPKeySaveOnLongPress;    // Long-press the open media to save it to Photos
+extern NSString *const MSGPKeyDownloadHDMedia;    // Save the original file, not the drawn image
 
 #pragma mark Calls
 extern NSString *const MSGPKeyCallConfirmation;     // Ask before an audio or video call

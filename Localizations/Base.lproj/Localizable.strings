@@ -66,6 +66,8 @@
 "row.checkupdate.desc" = "See if a newer version is available.";
 "row.checkupdate.title" = "Check for Update";
 "row.clearcache.title" = "Clear Cache";
+"row.downloadhd.desc" = "Save the original file instead of the one on screen";
+"row.downloadhd.title" = "Download Photos in HD";
 "row.hidealsofrommeta.desc" = "Remove the cross-promotion section from the menu";
 "row.hidealsofrommeta.title" = "Hide “Also from Meta”";
 "row.hidemetaai.desc" = "Remove the floating Meta AI button";
