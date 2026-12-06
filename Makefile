@@ -36,7 +36,7 @@ MessengerPlus_FILES = \
 	src/Features/Language/MSGPLanguageController.m \
 	src/Features/Links/MSGPLinkHooks.xm \
 	src/Features/Media/MSGPMediaHooks.xm \
-	src/Features/MessengerPlus/MSGPPlusHooks.xm \
+	src/Features/FacebookPlus/MSGPFacebookPlusHooks.xm \
 	src/Features/Notifications/MSGPNotificationDedup.m \
 	src/Features/Notifications/MSGPNotificationHooks.xm \
 	src/Features/Onboarding/MSGPWelcomeController.m \
@@ -75,7 +75,7 @@ MSGP_INCLUDE_DIRS = \
 	src/Features/Language \
 	src/Features/Links \
 	src/Features/Media \
-	src/Features/MessengerPlus \
+	src/Features/FacebookPlus \
 	src/Features/Notifications \
 	src/Features/Onboarding \
 	src/Features/Privacy \

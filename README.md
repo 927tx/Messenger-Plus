@@ -201,7 +201,7 @@ certificate allows it. See **[SECURITY.md](SECURITY.md)** for account-safety not
 │   │   ├── Language      # In-tweak UI language override
 │   │   ├── Links         # Open external links in Safari; Facebook links in the app
 │   │   ├── Media         # HD upload, unlimited view-once, long-press save
-│   │   ├── MessengerPlus # Preview paid subscriber features (client-side gate override)
+│   │   ├── FacebookPlus # Preview paid subscriber features (client-side gate override)
 │   │   ├── Onboarding    # Welcome screen controller
 │   │   ├── Privacy       # Screenshot detection and screen-capture handling
 │   │   ├── Stories       # Anonymous viewing, mark-as-seen, reply bar, auto-advance, loop
