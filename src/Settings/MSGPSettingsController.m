@@ -966,6 +966,7 @@ static NSArray<NSDictionary *> *MSGPCategories(void) {
 @implementation MSGPSettingsMenuController {
     NSArray<NSArray<NSDictionary *> *> *_sections;  // menu sections of rows
     NSString *_query;                               // live search text, empty when idle
+    MSGPSearchBar *_search;                         // floats over the list, not inside it
 }
 
 - (void)viewDidLoad {
@@ -983,10 +984,6 @@ static NSArray<NSDictionary *> *MSGPCategories(void) {
     edge.edges = UIRectEdgeLeft;
     [self.view addGestureRecognizer:edge];
 
-    __weak __typeof(self) weakSelf = self;
-    MSGPSearchBar *search = [MSGPSearchBar barInView:self.view
-                                         placeholder:MSGPL(@"search.placeholder")];
-    search.onChange = ^(NSString *query) { [weakSelf searchFor:query]; };
     UIEdgeInsets insets = self.tableView.contentInset;
     insets.bottom += MSGPSearchBar.reservedHeight;
     self.tableView.contentInset = insets;
@@ -994,6 +991,26 @@ static NSArray<NSDictionary *> *MSGPCategories(void) {
     self.tableView.keyboardDismissMode = UIScrollViewKeyboardDismissModeOnDrag;
 
     [self rebuild];
+}
+
+/// The bar belongs to the navigation view, not to this screen: a table
+/// controller's own view is the table, where a pinned subview is content and
+/// scrolls away with it. Installed once the navigation stack exists.
+- (void)installSearchBar {
+    if (_search) return;
+    UIView *host = self.navigationController.view ?: self.view;
+    __weak __typeof(self) weakSelf = self;
+    _search = [MSGPSearchBar barInView:host placeholder:MSGPL(@"search.placeholder")];
+    _search.onChange = ^(NSString *query) { [weakSelf searchFor:query]; };
+}
+
+- (void)viewWillDisappear:(BOOL)animated {
+    [super viewWillDisappear:animated];
+    _search.hidden = YES;
+}
+
+- (void)dealloc {
+    [_search removeFromSuperview];
 }
 
 - (void)searchFor:(NSString *)query {
@@ -1041,7 +1058,7 @@ static NSArray<NSDictionary *> *MSGPCategories(void) {
 
     _sections = results.count
                     ? @[ results ]
-                    : @[ @[ MSGPInfoRow(MSGPL(@"search.empty"), nil, @"magnifyingglass", nil) ] ];
+                    : @[ @[ MSGPInfoRow(MSGPL(@"search.empty"), @"", @"magnifyingglass", nil) ] ];
 }
 
 - (void)edgeSwipeBack:(UIScreenEdgePanGestureRecognizer *)gesture {
@@ -1053,6 +1070,8 @@ static NSArray<NSDictionary *> *MSGPCategories(void) {
 
 - (void)viewWillAppear:(BOOL)animated {
     [super viewWillAppear:animated];
+    [self installSearchBar];
+    _search.hidden = NO;
     [self rebuild];
     [self.tableView reloadData];
 }
