@@ -470,16 +470,22 @@ static UIImage *MSGPScaledIcon(UIImage *image, CGFloat side) {
             valueLabel.text = value;
             [pieces addObject:valueLabel];
         }
+        // A row that opens a sheet of choices carries the up/down glyph instead
+        // of the push chevron, so a dropdown does not read as another page.
+        BOOL isPicker = [row[kRowKey] isEqualToString:kActionCacheSchedule] ||
+                        [row[kRowKey] isEqualToString:kActionTabBarStyle];
         // An action row that pushes a page of its own adds its id to this test
         // (e.g. `|| [row[kRowKey] isEqualToString:kActionAppIcon]`).
         BOOL showChevron = [type isEqualToString:kTypeCategory] ||
                            row[kRowCategory] != nil ||
+                           isPicker ||
                            [row[kRowKey] isEqualToString:kActionAppIcon] ||
                            [row[kRowKey] isEqualToString:kActionLanguage] ||
                            [row[kRowKey] isEqualToString:kActionWelcome];
         if (showChevron) {
             UIImageView *chevron = [[UIImageView alloc] initWithImage:
-                [UIImage msgp_symbolNamed:@"chevron.right" size:13 weight:UIImageSymbolWeightSemibold]];
+                [UIImage msgp_symbolNamed:(isPicker ? @"chevron.up.chevron.down" : @"chevron.right")
+                                     size:13 weight:UIImageSymbolWeightSemibold]];
             chevron.tintColor = UIColor.tertiaryLabelColor;
             [chevron setContentHuggingPriority:UILayoutPriorityRequired forAxis:UILayoutConstraintAxisHorizontal];
             [chevron setContentCompressionResistancePriority:UILayoutPriorityRequired forAxis:UILayoutConstraintAxisHorizontal];
