@@ -56,6 +56,13 @@ NS_ASSUME_NONNULL_BEGIN
 - (void)_handleUserDidTakeScreenshot:(nullable id)notification;   // "v24@0:8@16"
 @end
 
+/// Every audio and video call button in the app; its inner control sends
+/// -handleButtonTap on touch up.
+@interface LSRTCCallButton : UIView
+@property (nonatomic, getter=isAudioCallButton) BOOL audioCallButton;  // video when NO
+- (void)handleButtonTap;                                          // "v16@0:8"
+@end
+
 @interface MSGEphemeralMediaViewController : UIViewController
 - (void)_didCaptureContent;                                       // "v16@0:8"
 - (void)_updateSeenStatusStoreForCurrentMedia;   // the chat open receipt, "v16@0:8"

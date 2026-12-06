@@ -72,6 +72,9 @@ extern NSString *const MSGPKeyUploadHDPhotos;      // Send photos at HD quality
 extern NSString *const MSGPKeyUnlimitedViewOnce;  // Never report a view-once message as opened
 extern NSString *const MSGPKeySaveOnLongPress;    // Long-press the open media to save it to Photos
 
+#pragma mark Calls
+extern NSString *const MSGPKeyCallConfirmation;     // Ask before an audio or video call
+
 #pragma mark Privacy
 extern NSString *const MSGPKeyReadChatsAnonymously;  // Open a chat without sending a read receipt
 extern NSString *const MSGPKeyNoScreenshotDetection; // Never report a screenshot

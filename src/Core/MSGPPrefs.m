@@ -42,6 +42,9 @@ static NSString *const kSuiteName = @"com.shajon.msgplus";
         MSGPKeyUploadHDPhotos : @YES,
         MSGPKeyUnlimitedViewOnce : @YES,
         MSGPKeySaveOnLongPress : @YES,
+        // A tap on a call button places a real call, so the guard that stops it
+        // is the user's to switch on.
+        MSGPKeyCallConfirmation : @NO,
         // Withholding a read receipt changes what other people are told, so it
         // is the user's call to make rather than a default.
         MSGPKeyReadChatsAnonymously : @NO,

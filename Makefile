@@ -40,6 +40,7 @@ MessengerPlus_FILES = \
 	src/Features/Notifications/MSGPNotificationDedup.m \
 	src/Features/Notifications/MSGPNotificationHooks.xm \
 	src/Features/Onboarding/MSGPWelcomeController.m \
+	src/Features/Confirmation/MSGPConfirmHooks.xm \
 	src/Features/Privacy/MSGPReadReceiptHooks.xm \
 	src/Features/Privacy/MSGPScreenshotHooks.xm \
 	src/Features/Stories/MSGPStoryHooks.xm \
@@ -73,6 +74,7 @@ MSGP_INCLUDE_DIRS = \
 	src/Features/AppChrome \
 	src/Features/AppIcons \
 	src/Features/Cache \
+	src/Features/Confirmation \
 	src/Features/Language \
 	src/Features/Links \
 	src/Features/Media \

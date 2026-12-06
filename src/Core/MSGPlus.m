@@ -35,6 +35,7 @@ NSString *const MSGPKeyUploadHDPhotos = @"uploadHDPhotos";
 NSString *const MSGPKeyUnlimitedViewOnce = @"unlimitedViewOnce";
 NSString *const MSGPKeySaveOnLongPress = @"saveOnLongPress";
 
+NSString *const MSGPKeyCallConfirmation = @"callConfirmation";
 NSString *const MSGPKeyReadChatsAnonymously = @"readChatsAnonymously";
 NSString *const MSGPKeyNoScreenshotDetection = @"noScreenshotDetection";
 NSString *const MSGPKeyAllowScreenCapture = @"allowScreenCapture";
