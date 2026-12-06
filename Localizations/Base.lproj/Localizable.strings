@@ -87,6 +87,8 @@
 "row.noscreenshot.title" = "No Screenshot Detection";
 "row.notifyupdates.desc" = "Check for a new version on launch";
 "row.notifyupdates.title" = "Update Notifications";
+"row.readchats.desc" = "Open a chat without sending a read receipt";
+"row.readchats.title" = "Read Chats Anonymously";
 "row.reset.title" = "Reset All Settings";
 "row.savelongpress.desc" = "Hold a photo or video to save it to your camera roll";
 "row.savelongpress.title" = "Long-Press to Save";
@@ -104,6 +106,7 @@
 "row.watchstories.desc" = "View stories without being marked as seen";
 "row.watchstories.title" = "Watch Stories Anonymously";
 "row.welcome.title" = "Welcome Screen";
+
 
 "story.markseen.message" = "Send the read receipt for this story now?";
 "story.markseen.title" = "Mark as Seen";

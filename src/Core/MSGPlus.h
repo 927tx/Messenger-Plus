@@ -73,6 +73,7 @@ extern NSString *const MSGPKeyUnlimitedViewOnce;  // Never report a view-once me
 extern NSString *const MSGPKeySaveOnLongPress;    // Long-press the open media to save it to Photos
 
 #pragma mark Privacy
+extern NSString *const MSGPKeyReadChatsAnonymously;  // Open a chat without sending a read receipt
 extern NSString *const MSGPKeyNoScreenshotDetection; // Never report a screenshot
 extern NSString *const MSGPKeyAllowScreenCapture;   // Show view-once media in screenshots and recordings
 

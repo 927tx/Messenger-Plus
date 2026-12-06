@@ -722,6 +722,8 @@ static NSArray<NSDictionary *> *MSGPCategoryCatalog(void) {
         @{ kRowTitle : MSGPL(@"cat.privacy.title"), kRowDesc : MSGPL(@"cat.privacy.summary"),
            kRowIcon : @"incognito", kRowCategory : @[
             MSGPSection(nil, @[
+                MSGPSwitchRow(MSGPKeyReadChatsAnonymously, MSGPL(@"row.readchats.title"),
+                              MSGPL(@"row.readchats.desc"), @"eye.slash"),
                 MSGPSwitchRow(MSGPKeyNoScreenshotDetection, MSGPL(@"row.noscreenshot.title"),
                               MSGPL(@"row.noscreenshot.desc"), @"camera.viewfinder"),
                 MSGPSwitchRow(MSGPKeyAllowScreenCapture, MSGPL(@"row.allowcapture.title"),
