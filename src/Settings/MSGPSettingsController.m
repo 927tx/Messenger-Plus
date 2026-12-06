@@ -736,7 +736,7 @@ static NSArray<NSDictionary *> *MSGPCategoryCatalog(void) {
                 MSGPSwitchRow(MSGPKeyHideAlsoFromMeta, MSGPL(@"row.hidealsofrommeta.title"),
                               MSGPL(@"row.hidealsofrommeta.desc"), @"rectangle.stack"),
             ]),
-            MSGPSection(MSGPL(@"footer.hidetabs"), @[
+            MSGPSection(nil, @[
                 MSGPSwitchRow(MSGPKeyHidePeopleTab, MSGPL(@"row.hidepeopletab.title"),
                               MSGPL(@"row.hidepeopletab.desc"), @"person.2"),
                 MSGPSwitchRow(MSGPKeyHideNotificationsTab, MSGPL(@"row.hidenotificationstab.title"),
@@ -745,28 +745,36 @@ static NSArray<NSDictionary *> *MSGPCategoryCatalog(void) {
         ]},
         @{ kRowTitle : MSGPL(@"cat.media.title"), kRowDesc : MSGPL(@"cat.media.summary"),
            kRowIcon : @"photo.on.rectangle", kRowCategory : @[
+            // Quality, sending above receiving.
             MSGPSection(nil, @[
                 MSGPSwitchRow(MSGPKeyUploadHDPhotos, MSGPL(@"row.uploadhd.title"),
                               MSGPL(@"row.uploadhd.desc"), @"photo.badge.checkmark"),
-                MSGPSwitchRow(MSGPKeyUnlimitedViewOnce, MSGPL(@"row.unlimitedviewonce.title"),
-                              MSGPL(@"row.unlimitedviewonce.desc"), @"eye.circle"),
-                MSGPSwitchRow(MSGPKeySaveOnLongPress, MSGPL(@"row.savelongpress.title"),
-                              MSGPL(@"row.savelongpress.desc"), @"square.and.arrow.down"),
                 MSGPSwitchRow(MSGPKeyDownloadHDMedia, MSGPL(@"row.downloadhd.title"),
                               MSGPL(@"row.downloadhd.desc"), @"arrow.down.circle"),
+            ]),
+            // What an open piece of media allows.
+            MSGPSection(nil, @[
+                MSGPSwitchRow(MSGPKeySaveOnLongPress, MSGPL(@"row.savelongpress.title"),
+                              MSGPL(@"row.savelongpress.desc"), @"square.and.arrow.down"),
+                MSGPSwitchRow(MSGPKeyUnlimitedViewOnce, MSGPL(@"row.unlimitedviewonce.title"),
+                              MSGPL(@"row.unlimitedviewonce.desc"), @"eye.circle"),
             ]),
         ]},
         @{ kRowTitle : MSGPL(@"cat.privacy.title"), kRowDesc : MSGPL(@"cat.privacy.summary"),
            kRowIcon : @"incognito", kRowCategory : @[
+            // What the other side is told.
             MSGPSection(nil, @[
-                MSGPSwitchRow(MSGPKeyCallConfirmation, MSGPL(@"row.callconfirm.title"),
-                              MSGPL(@"row.callconfirm.desc"), @"phone.circle"),
                 MSGPSwitchRow(MSGPKeyReadChatsAnonymously, MSGPL(@"row.readchats.title"),
                               MSGPL(@"row.readchats.desc"), @"eye.slash"),
                 MSGPSwitchRow(MSGPKeyNoScreenshotDetection, MSGPL(@"row.noscreenshot.title"),
                               MSGPL(@"row.noscreenshot.desc"), @"camera.viewfinder"),
                 MSGPSwitchRow(MSGPKeyAllowScreenCapture, MSGPL(@"row.allowcapture.title"),
                               MSGPL(@"row.allowcapture.desc"), @"camera.on.rectangle"),
+            ]),
+            // A guard on this device, which tells nobody anything.
+            MSGPSection(nil, @[
+                MSGPSwitchRow(MSGPKeyCallConfirmation, MSGPL(@"row.callconfirm.title"),
+                              MSGPL(@"row.callconfirm.desc"), @"phone.circle"),
             ]),
         ]},
         @{ kRowTitle : MSGPL(@"cat.general.title"), kRowDesc : MSGPL(@"cat.general.summary"),

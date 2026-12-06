@@ -32,7 +32,6 @@
 "common.cancel" = "Cancel";
 "common.ok" = "OK";
 
-"footer.hidetabs" = "Takes effect the next time Messenger lays out the tab bar; force quit to apply now.";
 "footer.metaplus" = "Preview only. Server-side features will not work.";
 
 "info.appVersion" = "Messenger Version";
