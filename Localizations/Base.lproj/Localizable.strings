@@ -3,7 +3,7 @@
 
 "alert.metaplus.confirm" = "Enable";
 "alert.metaplus.message" = "This unlocks paid features for preview only. If you use a feature that interacts with Meta's servers, your account may be suspended.";
-"alert.metaplus.title" = "Enable Subscriber Features?";
+"alert.metaplus.title" = "Enable Facebook Plus?";
 
 "appicon.error.failed" = "Could not change the app icon.";
 "appicon.error.unsupported" = "This device does not support alternate icons.";
@@ -12,7 +12,7 @@
 "cat.appearance.title" = "Appearance";
 "cat.chrome.summary" = "Hide tabs and the Meta AI button";
 "cat.chrome.title" = "Navigation";
-"cat.general.summary" = "Language, links, cache and reset";
+"cat.general.summary" = "Links, language, cache and more";
 "cat.general.title" = "General";
 "cat.logs.summary" = "Diagnostic log";
 "cat.logs.title" = "Logs";
@@ -22,8 +22,8 @@
 "cat.privacy.title" = "Privacy";
 "cat.stories.summary" = "View anonymously and clean up the viewer";
 "cat.stories.title" = "Stories";
-"cat.subscriber.summary" = "Preview Meta's paid features";
-"cat.subscriber.title" = "Subscriber Features";
+"cat.subscriber.summary" = "Preview paid subscriber features";
+"cat.subscriber.title" = "Facebook Plus";
 
 "common.cancel" = "Cancel";
 "common.ok" = "OK";
@@ -31,21 +31,21 @@
 "footer.hidetabs" = "Takes effect the next time Messenger lays out the tab bar; force quit to apply now.";
 "footer.metaplus" = "Preview only. Server-side features will not work.";
 
-"info.appVersion" = "Messenger";
-"info.developer" = "Developer";
+"info.appVersion" = "Messenger Version";
+"info.developer" = "Developer Name";
 "info.deviceName" = "Device";
 "info.github" = "GitHub";
-"info.iosVersion" = "iOS";
-"info.plusVersion" = "Messenger Plus";
-"info.telegram" = "Telegram";
+"info.iosVersion" = "iOS Version";
+"info.plusVersion" = "Messenger Plus Version";
+"info.telegram" = "Telegram Channel";
 
 "logs.recordedlines" = "Recorded Lines";
 
 "nav.settings" = "Settings";
 
 "reset.confirm" = "Reset";
-"reset.message" = "Every option goes back to its default.";
-"reset.title" = "Reset Settings?";
+"reset.message" = "Every option returns to its default. This cannot be undone.";
+"reset.title" = "Reset All Settings";
 
 "row.allowcapture.desc" = "Show “view once” media in screenshots and recordings";
 "row.allowcapture.title" = "Capture View-Once Media";
@@ -79,19 +79,19 @@
 "row.logexport.title" = "Export Logs";
 "row.loopstories.desc" = "Automatically loop videos inside Stories";
 "row.loopstories.title" = "Loop Stories";
-"row.metaplus.desc" = "Preview the paid features without subscribing";
-"row.metaplus.title" = "Enable Subscriber Features";
+"row.metaplus.desc" = "Preview every paid feature without subscribing.";
+"row.metaplus.title" = "Enable Facebook Plus";
 "row.noautoadvance.desc" = "Stay on a story instead of advancing to the next one";
 "row.noautoadvance.title" = "Disable Auto-Advance";
 "row.noscreenshot.desc" = "Keep your screenshots from being reported in chats";
 "row.noscreenshot.title" = "No Screenshot Detection";
 "row.notifyupdates.desc" = "Check for a new version on launch";
 "row.notifyupdates.title" = "Update Notifications";
-"row.reset.title" = "Reset to Defaults";
+"row.reset.title" = "Reset All Settings";
 "row.savelongpress.desc" = "Hold a photo or video to save it to your camera roll";
 "row.savelongpress.title" = "Long-Press to Save";
-"row.suspend.desc" = "Restart to apply options that need a fresh launch";
-"row.suspend.title" = "Force Quit Messenger";
+"row.suspend.desc" = "Force-close Messenger; reopen it to apply changes.";
+"row.suspend.title" = "Suspend App";
 "row.tabbarstyle.black" = "Black";
 "row.tabbarstyle.desc" = "Liquid Glass needs iOS 26 or later; below that it stays black.";
 "row.tabbarstyle.glass" = "Liquid Glass";

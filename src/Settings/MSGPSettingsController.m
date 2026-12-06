@@ -92,8 +92,19 @@ static const CGFloat kContentFloor = 12.0;
 static UIImage *MSGPSettingsIcon(NSString *name) {
     static NSSet *original;
     static dispatch_once_t once;
-    dispatch_once(&once, ^{ original = [NSSet setWithArray:@[@"logo"]]; });
+    dispatch_once(&once, ^{ original = [NSSet setWithArray:@[@"logo", @"telegram"]]; });
 
+    // The host app's own icon, as it stands on the home screen.
+    if ([name isEqualToString:@"messenger"]) {
+        NSArray *files = NSBundle.mainBundle.infoDictionary[@"CFBundleIcons"][@"CFBundlePrimaryIcon"][@"CFBundleIconFiles"];
+        UIImage *icon = [UIImage imageNamed:files.lastObject ?: @"AppIcon60x60"];
+        CGRect rect = CGRectMake(0, 0, 20, 20);
+        UIGraphicsImageRenderer *renderer = [[UIGraphicsImageRenderer alloc] initWithSize:rect.size];
+        return [[renderer imageWithActions:^(UIGraphicsImageRendererContext *context) {
+            [[UIBezierPath bezierPathWithRoundedRect:rect cornerRadius:4.5] addClip];
+            [icon drawInRect:rect];
+        }] imageWithRenderingMode:UIImageRenderingModeAlwaysOriginal];
+    }
     if ([original containsObject:name]) {
         UIImage *img = [UIImage imageNamed:name
                                   inBundle:NSBundle.msgp_resourceBundle
@@ -267,6 +278,21 @@ static UIImage *MSGPSettingsIcon(NSString *name) {
 
 #pragma mark - Base table controller
 
+// Messenger swizzles -[UIBarButtonItem hidesSharedBackground] to answer YES for
+// every item, opting its own bars out of the iOS 26 glass platter. A subclass
+// method wins over the swizzled base one, so our bar items opt back in.
+@interface MSGPBarButtonItem : UIBarButtonItem
+@end
+
+// -viewIsAppearing: is an iOS 17 selector the typecheck SDK predates.
+@interface UIViewController (MSGPViewIsAppearing)
+- (void)viewIsAppearing:(BOOL)animated;
+@end
+
+@implementation MSGPBarButtonItem
+- (BOOL)hidesSharedBackground { return NO; }
+@end
+
 @interface MSGPTableController : UITableViewController
 /// Rebuilt rather than just redrawn: a row that reads a preference is built by
 /// the catalog, so a plain -reloadData would redraw the stale row. The base
@@ -319,6 +345,21 @@ static UIImage *MSGPSettingsIcon(NSString *name) {
     self.navigationController.navigationBar.scrollEdgeAppearance = appearance;
     self.navigationController.navigationBar.compactAppearance = appearance;
     self.navigationController.navigationBar.tintColor = MSGPTintColor();
+    // The back button a push shows is built from this item, so it is ours too.
+    self.navigationItem.backBarButtonItem =
+        [[MSGPBarButtonItem alloc] initWithTitle:@"" style:UIBarButtonItemStylePlain
+                                          target:nil action:nil];
+}
+
+// Messenger swizzles -viewIsAppearing: to replace the system back button of
+// every pushed controller with its own custom-view item, which has no glass.
+// Taking that item off again restores the system one built from the item above.
+- (void)viewIsAppearing:(BOOL)animated {
+    [super viewIsAppearing:animated];
+    UIView *custom = self.navigationItem.leftBarButtonItem.customView;
+    if (custom && [NSStringFromClass(custom.class) hasPrefix:@"MSG"]) {
+        self.navigationItem.leftBarButtonItem = nil;
+    }
 }
 
 #pragma mark Spacing (tight, even gaps between cards)
@@ -924,10 +965,24 @@ static NSArray<NSDictionary *> *MSGPCategories(void) {
     [super viewDidLoad];
     self.title = MSGPL(@"nav.settings");
     self.navigationItem.leftBarButtonItem =
-        [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemClose
-                                                      target:self action:@selector(dismissSettings)];
+        [[MSGPBarButtonItem alloc] initWithImage:[UIImage systemImageNamed:@"chevron.left"]
+                                           style:UIBarButtonItemStylePlain
+                                          target:self action:@selector(dismissSettings)];
     self.navigationItem.leftBarButtonItem.tintColor = MSGPTintColor();
+    // The root of a full-screen modal has nothing to pop, so the system back
+    // swipe does nothing here; a left-edge pan dismisses it instead.
+    UIScreenEdgePanGestureRecognizer *edge = [[UIScreenEdgePanGestureRecognizer alloc]
+        initWithTarget:self action:@selector(edgeSwipeBack:)];
+    edge.edges = UIRectEdgeLeft;
+    [self.view addGestureRecognizer:edge];
     [self rebuild];
+}
+
+- (void)edgeSwipeBack:(UIScreenEdgePanGestureRecognizer *)gesture {
+    if (gesture.state == UIGestureRecognizerStateEnded &&
+        [gesture translationInView:self.view].x > 60) {
+        [self dismissSettings];
+    }
 }
 
 - (void)viewWillAppear:(BOOL)animated {
@@ -964,21 +1019,17 @@ static NSArray<NSDictionary *> *MSGPCategories(void) {
 
     [sections addObject:@[
         MSGPInfoRow(MSGPL(@"info.developer"), @"S. SHAJON", @"people", nil),
-        MSGPInfoRow(MSGPL(@"info.telegram"), @"@ReFacebookPlus", @"telegram", kTelegramURL),
         MSGPInfoRow(MSGPL(@"info.github"), kGitHubOwner, @"github", kGitHubURL),
+        MSGPInfoRow(MSGPL(@"info.telegram"), @"@ReFacebookPlus", @"telegram", kTelegramURL),
         MSGPInfoRow(MSGPL(@"info.plusVersion"), MSGP_VERSION, @"logo", nil),
-        MSGPInfoRow(MSGPL(@"info.appVersion"), msgrVersion, @"message.fill", nil),
+        MSGPInfoRow(MSGPL(@"info.appVersion"), msgrVersion, @"messenger", nil),
         MSGPInfoRow(MSGPL(@"info.iosVersion"), osVersion, @"gear", nil),
         MSGPInfoRow(MSGPL(@"info.deviceName"), MSGPDeviceDisplayName(), @"iphone", nil),
     ]];
 
-    // Reset sits here rather than inside a category, so it stays reachable
-    // whatever the catalog holds. Suspend is below it because several options
-    // only take effect on a fresh launch, and this is the one-tap way to
-    // force-close the app.
+    // Several options only take effect on a fresh launch, so this sits right
+    // under the info card as the one-tap way to force-close the app.
     [sections addObject:@[
-        MSGPActionRow(kActionReset, MSGPL(@"row.reset.title"), nil,
-                      @"arrow.counterclockwise", YES),
         MSGPActionRow(kActionSuspend, MSGPL(@"row.suspend.title"), MSGPL(@"row.suspend.desc"),
                       @"power", NO),
     ]];
