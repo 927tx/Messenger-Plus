@@ -118,6 +118,18 @@ static UIImage *MSGPSettingsIcon(NSString *name) {
     return img;
 }
 
+/// Redrawn at a given point size: a bundle glyph carries its own, and a bar
+/// item shows an image whatever size it arrives at.
+static UIImage *MSGPScaledIcon(UIImage *image, CGFloat side) {
+    if (!image) return nil;
+    UIGraphicsImageRenderer *renderer =
+        [[UIGraphicsImageRenderer alloc] initWithSize:CGSizeMake(side, side)];
+    UIImage *scaled = [renderer imageWithActions:^(UIGraphicsImageRendererContext *context) {
+        [image drawInRect:CGRectMake(0, 0, side, side)];
+    }];
+    return [scaled imageWithRenderingMode:image.renderingMode];
+}
+
 #pragma mark - Cell
 
 @interface MSGPSettingsCell : UITableViewCell
@@ -284,6 +296,8 @@ static UIImage *MSGPSettingsIcon(NSString *name) {
 // every item, opting its own bars out of the iOS 26 glass platter. A subclass
 // method wins over the swizzled base one, so our bar items opt back in.
 @interface MSGPBarButtonItem : UIBarButtonItem
+/// YES drops the glass capsule iOS 26 puts behind a bar item.
+@property (nonatomic) BOOL msgpPlain;
 @end
 
 // -viewIsAppearing: is an iOS 17 selector the typecheck SDK predates.
@@ -292,7 +306,7 @@ static UIImage *MSGPSettingsIcon(NSString *name) {
 @end
 
 @implementation MSGPBarButtonItem
-- (BOOL)hidesSharedBackground { return NO; }
+- (BOOL)hidesSharedBackground { return self.msgpPlain; }
 @end
 
 @interface MSGPTableController : UITableViewController
@@ -351,6 +365,25 @@ static UIImage *MSGPSettingsIcon(NSString *name) {
     self.navigationItem.backBarButtonItem =
         [[MSGPBarButtonItem alloc] initWithTitle:@"" style:UIBarButtonItemStylePlain
                                           target:nil action:nil];
+
+    // The repository sits opposite the back button on every page, so it is
+    // reachable from wherever the user happens to be. The artwork is 40pt
+    // square, which a bar item would show at its full size.
+    UIImage *mark = [MSGPScaledIcon(MSGPSettingsIcon(@"github"), 22)
+        imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate];
+    MSGPBarButtonItem *repository =
+        [[MSGPBarButtonItem alloc] initWithImage:mark style:UIBarButtonItemStylePlain
+                                          target:self action:@selector(openRepository)];
+    // The glyph is a disc with the mark cut out of it, so the icon colour paints
+    // the disc, the way the about card carries it.
+    repository.tintColor = MSGPIconColor();
+    repository.msgpPlain = YES;
+    self.navigationItem.rightBarButtonItem = repository;
+}
+
+- (void)openRepository {
+    NSURL *url = [NSURL URLWithString:kGitHubURL];
+    if (url) [UIApplication.sharedApplication openURL:url options:@{} completionHandler:nil];
 }
 
 // Messenger swizzles -viewIsAppearing: to replace the system back button of
